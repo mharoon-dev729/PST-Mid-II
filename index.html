@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PST MID II PREP MATERIAL — M. Haroon (2H)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #0f0f18;
+    --surface2: #15151f;
+    --border: #1e1e2e;
+    --accent: #e8c547;
+    --accent2: #4fffb0;
+    --accent3: #ff6b6b;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --q1: #e8c547;
+    --q2: #4fffb0;
+    --q3: #ff6b6b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── TOP HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 1.2rem; }
+
+  .logo-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    padding: 4px 10px;
+    border: 1.5px solid var(--accent);
+    border-radius: 4px;
+    line-height: 1;
+  }
+
+  .header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    opacity: 0.9;
+  }
+
+  .header-right { display: flex; align-items: center; gap: 1rem; }
+
+  .social-link {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .social-link:hover { color: var(--accent); border-color: var(--accent); }
+  .social-link svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* ── NAVIGATION PILLS ── */
+  .nav-bar {
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    padding: 1.1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky; top: 62px; z-index: 90;
+    flex-wrap: wrap;
+  }
+
+  .nav-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 6px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.25s;
+    text-transform: uppercase;
+  }
+  .nav-pill:hover { background: var(--border); color: var(--text); }
+  .nav-pill.q1-active { background: var(--q1); border-color: var(--q1); color: #000; }
+  .nav-pill.q2-active { background: var(--q2); border-color: var(--q2); color: #000; }
+  .nav-pill.q3-active { background: var(--q3); border-color: var(--q3); color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative; z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 9vw, 7rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    background: linear-gradient(135deg, #e8c547 0%, #fff8d6 40%, #e8c547 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-byline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+  .hero-byline span { color: var(--accent); }
+
+  .hero-divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 2.5rem auto 0;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 860px; margin: 0 auto; padding: 3rem 2rem 6rem; position: relative; z-index: 1; }
+
+  /* ── QUESTION SECTION ── */
+  .question-section { margin-bottom: 5rem; opacity: 0; transform: translateY(40px); transition: all 0.6s cubic-bezier(0.16,1,0.3,1); }
+  .question-section.visible { opacity: 1; transform: translateY(0); }
+
+  .q-header {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .q-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -8px;
+  }
+  .q1 .q-number { color: var(--q1); }
+  .q2 .q-number { color: var(--q2); }
+  .q3 .q-number { color: var(--q3); }
+
+  .q-meta { flex: 1; }
+
+  .q-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .q1 .q-label { color: var(--q1); }
+  .q2 .q-label { color: var(--q2); }
+  .q3 .q-label { color: var(--q3); }
+
+  .q-prompt {
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+    font-style: italic;
+    opacity: 0.9;
+  }
+
+  .q-divider {
+    height: 1px;
+    margin-bottom: 2rem;
+  }
+  .q1 .q-divider { background: linear-gradient(90deg, var(--q1), transparent); }
+  .q2 .q-divider { background: linear-gradient(90deg, var(--q2), transparent); }
+  .q3 .q-divider { background: linear-gradient(90deg, var(--q3), transparent); }
+
+  /* ── ANSWER POINTS ── */
+  .answer-grid { display: flex; flex-direction: column; gap: 1rem; }
+
+  .point-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid transparent;
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .point-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .q1 .point-card { border-left-color: var(--q1); }
+  .q1 .point-card::before { background: radial-gradient(ellipse at left, rgba(232,197,71,0.06) 0%, transparent 70%); }
+  .q2 .point-card { border-left-color: var(--q2); }
+  .q2 .point-card::before { background: radial-gradient(ellipse at left, rgba(79,255,176,0.06) 0%, transparent 70%); }
+  .q3 .point-card { border-left-color: var(--q3); }
+  .q3 .point-card::before { background: radial-gradient(ellipse at left, rgba(255,107,107,0.06) 0%, transparent 70%); }
+
+  .point-card:hover { transform: translateX(6px); border-color: var(--border); }
+  .point-card:hover::before { opacity: 1; }
+  .q1 .point-card:hover { border-color: rgba(232,197,71,0.4); }
+  .q2 .point-card:hover { border-color: rgba(79,255,176,0.4); }
+  .q3 .point-card:hover { border-color: rgba(255,107,107,0.4); }
+
+  .point-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+    opacity: 0.35;
+    min-width: 28px;
+    text-align: right;
+    transition: opacity 0.2s;
+  }
+  .point-card:hover .point-num { opacity: 0.8; }
+
+  .point-body { flex: 1; }
+
+  .point-heading {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+  .q1 .point-heading { color: var(--q1); }
+  .q2 .point-heading { color: var(--q2); }
+  .q3 .point-heading { color: var(--q3); }
+
+  .point-text {
+    color: rgba(232,232,240,0.78);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    position: relative; z-index: 1;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── SCROLL TO TOP ── */
+  #scrollTop {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 42px; height: 42px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s;
+    color: var(--muted);
+  }
+  #scrollTop.show { opacity: 1; pointer-events: all; }
+  #scrollTop:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .header-title { display: none; }
+    .social-link span { display: none; }
+    .hero { padding: 3rem 1.2rem 2.5rem; }
+    main { padding: 2rem 1.2rem 4rem; }
+    .q-number { font-size: 3rem; }
+    .point-card { padding: 1rem 1.1rem; }
+  }
+
+  /* ── STAGGER ANIMATION ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .point-card {
+    animation: slideUp 0.4s both;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-left">
+    <div class="logo-badge">2H</div>
+    <div class="header-title">PST MID II PREP MATERIAL</div>
+  </div>
+  <div class="header-right">
+    <a class="social-link" href="https://www.linkedin.com/in/muhammad-haroon-96b972268/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      <span>LinkedIn</span>
+    </a>
+    <a class="social-link" href="https://github.com/mharoon-dev729" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<!-- ── NAV PILLS ── -->
+<nav class="nav-bar">
+  <button class="nav-pill" onclick="scrollToSection('q1')">Q1 — Foreign Policy</button>
+  <button class="nav-pill" onclick="scrollToSection('q2')">Q2 — Hybrid Warfare</button>
+  <button class="nav-pill" onclick="scrollToSection('q3')">Q3 — Geostrategic Position</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">Pakistan Studies · Mid-Term II</div>
+  <div class="hero-title">PST MID II<br>PREP MATERIAL</div>
+  <div class="hero-sub">Comprehensive Answer Guide</div>
+  <div class="hero-byline">Crafted by <span>M. Haroon (2H)</span></div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- ── MAIN CONTENT ── -->
+<main>
+
+  <!-- QUESTION 1 -->
+  <section class="question-section q1" id="q1">
+    <div class="q-header">
+      <div class="q-number">01</div>
+      <div class="q-meta">
+        <div class="q-label">Question 1 · Foreign Policy</div>
+        <div class="q-prompt">"Compare and contrast the foreign policy approaches of Imran Khan era and Nawaz Sharif era. Which era was more effective in advancing Pakistan's national interests?"</div>
+      </div>
+    </div>
+    <div class="q-divider"></div>
+    <div class="answer-grid" id="grid-q1">
+      <div class="point-card" style="animation-delay:0.05s">
+        <div class="point-num">1</div>
+        <div class="point-body">
+          <div class="point-heading">Ideological vs Pragmatic Approach</div>
+          <div class="point-text">Nawaz Sharif followed a pragmatic, business-driven foreign policy. Imran Khan followed an ideological, sovereignty-first approach. This core difference shaped every foreign policy decision in both eras.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.10s">
+        <div class="point-num">2</div>
+        <div class="point-body">
+          <div class="point-heading">Stance Toward the United States</div>
+          <div class="point-text">Nawaz Sharif maintained cooperative ties with Washington and supported counter-terrorism frameworks. Imran Khan challenged US influence openly, refusing drone base access with his "absolutely not" statement. Imran gained domestic popularity but damaged diplomatic ties.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.15s">
+        <div class="point-num">3</div>
+        <div class="point-body">
+          <div class="point-heading">Relationship with India</div>
+          <div class="point-text">Nawaz Sharif actively pursued diplomacy, attending Modi's 2014 inauguration and pushing for trade normalization. Imran Khan also sought dialogue initially but relations collapsed after India revoked Article 370 in 2019. Both eras failed to achieve a lasting Kashmir breakthrough.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.20s">
+        <div class="point-num">4</div>
+        <div class="point-body">
+          <div class="point-heading">China and CPEC</div>
+          <div class="point-text">Nawaz Sharif launched CPEC in 2013, securing over $62 billion in Chinese investment. Imran Khan continued CPEC but renegotiated some terms over debt concerns. Both treated China as Pakistan's most reliable strategic partner.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.25s">
+        <div class="point-num">5</div>
+        <div class="point-body">
+          <div class="point-heading">Afghanistan Policy</div>
+          <div class="point-text">Nawaz Sharif supported the Afghan peace process diplomatically. Imran Khan celebrated the Taliban's return in 2021, damaging Pakistan's image in Western capitals. This celebration isolated Pakistan at a critical diplomatic moment.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.30s">
+        <div class="point-num">6</div>
+        <div class="point-body">
+          <div class="point-heading">Saudi Arabia and Muslim World</div>
+          <div class="point-text">Nawaz Sharif maintained strong personal ties with Saudi leadership and secured financial support during economic crises. Imran Khan challenged OIC's silence on Kashmir and attended the Kuala Lumpur Summit against Saudi wishes. This cost Pakistan economically but raised its moral standing.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.35s">
+        <div class="point-num">7</div>
+        <div class="point-body">
+          <div class="point-heading">Economic Diplomacy</div>
+          <div class="point-text">Nawaz Sharif prioritized trade corridors, SAARC connectivity, and foreign direct investment. Imran Khan introduced "geo-economics over geopolitics" but failed to implement it due to political instability and IMF conditions. Nawaz Sharif was clearly more effective on this front.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.40s">
+        <div class="point-num">8</div>
+        <div class="point-body">
+          <div class="point-heading">Kashmir Advocacy</div>
+          <div class="point-text">Both leaders raised Kashmir at the United Nations General Assembly. Imran Khan's 2019 UNGA speech after Article 370 revocation was widely praised as Pakistan's most powerful Kashmir address. On this specific issue, Imran Khan had greater international impact.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.45s">
+        <div class="point-num">9</div>
+        <div class="point-body">
+          <div class="point-heading">FATF and Compliance Diplomacy</div>
+          <div class="point-text">Pakistan was placed on the FATF Grey List during the transition from Nawaz to Imran era in 2018. Imran Khan's government worked systematically on financial compliance and Pakistan exited the Grey List in 2022. This was a significant institutional achievement of that era.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.50s">
+        <div class="point-num">10</div>
+        <div class="point-body">
+          <div class="point-heading">Overall Comparative Assessment</div>
+          <div class="point-text">Nawaz Sharif delivered more tangible economic results, launched CPEC, and maintained stable international relationships. Imran Khan was more assertive on sovereignty and Kashmir but created diplomatic friction with key partners. Neither era fully resolved core national challenges.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTION 2 -->
+  <section class="question-section q2" id="q2">
+    <div class="q-header">
+      <div class="q-number">02</div>
+      <div class="q-meta">
+        <div class="q-label">Question 2 · Hybrid Warfare</div>
+        <div class="q-prompt">"Hybrid warfare poses an existential threat to Pakistan's internal stability. Analyze the nature of hybrid warfare and the internal challenges it creates for Pakistan."</div>
+      </div>
+    </div>
+    <div class="q-divider"></div>
+    <div class="answer-grid" id="grid-q2">
+      <div class="point-card" style="animation-delay:0.05s">
+        <div class="point-num">1</div>
+        <div class="point-body">
+          <div class="point-heading">Definition of Hybrid Warfare</div>
+          <div class="point-text">Hybrid warfare combines conventional military threats with non-military tools like propaganda, cyberattacks, and economic pressure. It aims to weaken a state from within without direct military confrontation. Pakistan faces this threat from multiple directions simultaneously.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.10s">
+        <div class="point-num">2</div>
+        <div class="point-body">
+          <div class="point-heading">Pakistan as a Prime Target</div>
+          <div class="point-text">Pakistan's nuclear capability, strategic alliances, and geographic location make it a major hybrid warfare target. India's doctrine and alleged RAW-sponsored operations represent a structured hybrid approach. The goal is to stretch Pakistan's resources and create internal chaos.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.15s">
+        <div class="point-num">3</div>
+        <div class="point-body">
+          <div class="point-heading">Disinformation and Propaganda</div>
+          <div class="point-text">Social media platforms are used to spread false narratives against Pakistan's military and state institutions. Coordinated campaigns amplify divisions between civilians and the establishment. ISPR has officially flagged multiple foreign-sponsored disinformation operations targeting Pakistani public opinion.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.20s">
+        <div class="point-num">4</div>
+        <div class="point-body">
+          <div class="point-heading">Balochistan Insurgency as a Hybrid Tool</div>
+          <div class="point-text">External actors allegedly fund and arm Baloch separatist groups to create a sustained internal security crisis. This forces Pakistan to divert military and economic resources away from its eastern border. The insurgency also damages Pakistan's international image regarding human rights.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.25s">
+        <div class="point-num">5</div>
+        <div class="point-body">
+          <div class="point-heading">TTP as an Instrument of Destabilization</div>
+          <div class="point-text">The Tehreek-e-Taliban Pakistan operates from Afghan soil and carries out targeted attacks on Pakistani security forces. Some analysts believe hostile intelligence agencies facilitate TTP's operational capacity. This creates a cycle of violence that erodes state authority in border regions.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.30s">
+        <div class="point-num">6</div>
+        <div class="point-body">
+          <div class="point-heading">Economic Warfare</div>
+          <div class="point-text">Tools like FATF grey-listing, sanctions threats, and trade restrictions are used to economically pressure Pakistan. These measures weaken Pakistan's ability to fund defence, development, and diplomacy simultaneously. Economic vulnerability is one of the biggest enablers of hybrid warfare success against Pakistan.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.35s">
+        <div class="point-num">7</div>
+        <div class="point-body">
+          <div class="point-heading">Cyber Threats</div>
+          <div class="point-text">Pakistan's banking systems, energy grid, and communication networks are increasingly targeted by state-sponsored cyber actors. Cybersecurity investment in Pakistan remains far behind the scale of the threat it faces. A successful cyberattack could cause national-level disruption.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.40s">
+        <div class="point-num">8</div>
+        <div class="point-body">
+          <div class="point-heading">Political Polarization</div>
+          <div class="point-text">Deep divisions between civilian governments and military institutions create a fractured decision-making environment. Hybrid warfare actors deliberately exploit these divisions by amplifying political crises through media. A politically divided Pakistan cannot mount a coherent national response to external threats.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.45s">
+        <div class="point-num">9</div>
+        <div class="point-body">
+          <div class="point-heading">Narrative War at International Level</div>
+          <div class="point-text">Foreign-funded media outlets and NGOs sometimes promote narratives that undermine Pakistan's credibility globally. Pakistan has historically struggled to build a strong counter-narrative at the international level. Controlling harmful narratives without violating press freedom remains a core governance challenge.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.50s">
+        <div class="point-num">10</div>
+        <div class="point-body">
+          <div class="point-heading">Counter-Hybrid Warfare Strategy</div>
+          <div class="point-text">Pakistan's 2022 National Security Policy recognized non-military threats as central to national security. Strengthening institutions, achieving economic self-reliance, and building public trust are the most effective defences. A national consensus on security is essential for any counter-hybrid strategy to succeed.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTION 3 -->
+  <section class="question-section q3" id="q3">
+    <div class="q-header">
+      <div class="q-number">03</div>
+      <div class="q-meta">
+        <div class="q-label">Question 3 · Geostrategic Position</div>
+        <div class="q-prompt">"Pakistan's geostrategic location has made it a natural mediator in global conflicts. Analyze how Pakistan is leveraging its geographic position in the current WW3-like scenario, particularly in the US-Iran-Israel conflict."</div>
+      </div>
+    </div>
+    <div class="q-divider"></div>
+    <div class="answer-grid" id="grid-q3">
+      <div class="point-card" style="animation-delay:0.05s">
+        <div class="point-num">1</div>
+        <div class="point-body">
+          <div class="point-heading">Geostrategic Position as a Core Asset</div>
+          <div class="point-text">Pakistan sits at the intersection of South Asia, the Middle East, Central Asia, and China. This unique location gives Pakistan access to every major power centre simultaneously. In times of global conflict, this position transforms Pakistan from a peripheral state into an indispensable actor.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.10s">
+        <div class="point-num">2</div>
+        <div class="point-body">
+          <div class="point-heading">Historical Role as Mediator</div>
+          <div class="point-text">Pakistan has a proven track record of back-channel diplomacy, most notably facilitating the US-China rapprochement in 1971 through Kissinger's secret visit via Islamabad. This historical credibility gives Pakistan a legitimate basis to offer mediation in current conflicts. Great powers have trusted Pakistan as a quiet facilitator when direct talks were impossible.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.15s">
+        <div class="point-num">3</div>
+        <div class="point-body">
+          <div class="point-heading">The US-Iran-Israel Triangle</div>
+          <div class="point-text">The escalating conflict between US-backed Israel and Iran has created a dangerous regional flashpoint. Pakistan maintains functional diplomatic relations with all three parties, unlike most nations which are firmly aligned with one side. This rare neutrality gives Pakistan the diplomatic space to act as a bridge.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.20s">
+        <div class="point-num">4</div>
+        <div class="point-body">
+          <div class="point-heading">Relations with Iran as a Mediating Lever</div>
+          <div class="point-text">Pakistan shares a 900 km border with Iran and has maintained diplomatic ties despite US pressure to isolate Tehran. Pakistan has consistently refused to join anti-Iran coalitions, preserving its credibility with the Iranian government. This relationship is a critical asset in any mediation effort involving Iran.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.25s">
+        <div class="point-num">5</div>
+        <div class="point-body">
+          <div class="point-heading">Relations with the United States</div>
+          <div class="point-text">Pakistan remains a strategic partner of the United States, receiving military and economic cooperation despite periods of tension. Washington still considers Pakistan essential for regional stability. This ongoing US relationship gives Pakistan access to American decision-makers when back-channel communication is needed.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.30s">
+        <div class="point-num">6</div>
+        <div class="point-body">
+          <div class="point-heading">Islamic World Leadership and OIC Platform</div>
+          <div class="point-text">Pakistan is the world's second-largest Muslim country by population and holds significant moral authority in the Islamic world. The OIC provides Pakistan a multilateral platform to raise mediation proposals. Pakistan can frame any peace initiative within an Islamic solidarity narrative that resonates with Iran, Gulf states, and other Muslim actors.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.35s">
+        <div class="point-num">7</div>
+        <div class="point-body">
+          <div class="point-heading">Gwadar and Economic Connectivity as Soft Power</div>
+          <div class="point-text">Pakistan's Gwadar Port connects Chinese investment to the Arabian Sea, making Pakistan economically relevant to the entire region's trade future. Economic stakes give Pakistan a constructive reason to push for stability in the Gulf and Middle East. States with economic interdependence have stronger incentives to mediate rather than escalate.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.40s">
+        <div class="point-num">8</div>
+        <div class="point-body">
+          <div class="point-heading">Nuclear Dimension and Strategic Credibility</div>
+          <div class="point-text">Pakistan's status as the only Muslim-majority nuclear power gives it a distinct strategic credibility that smaller states lack. In a WW3-like scenario where nuclear escalation risks are discussed, Pakistan's voice carries weight on de-escalation. This credibility supports Pakistan's positioning as a responsible mediator.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.45s">
+        <div class="point-num">9</div>
+        <div class="point-body">
+          <div class="point-heading">Balancing China and the US in a Bifurcated World</div>
+          <div class="point-text">As the world splits between US-led and China-led blocs, Pakistan uniquely maintains strong alliances with both. This rare positioning allows Pakistan to carry messages and propose frameworks that neither bloc would accept from the other directly. Pakistan's foreign policy has instinctively navigated this balance, creating a natural mediator role.</div>
+        </div>
+      </div>
+      <div class="point-card" style="animation-delay:0.50s">
+        <div class="point-num">10</div>
+        <div class="point-body">
+          <div class="point-heading">Conclusion — Mediator by Necessity and Design</div>
+          <div class="point-text">Pakistan's geostrategic location is not merely a geographical fact but an active foreign policy instrument. By leveraging relationships with Iran, the US, China, and the Islamic world simultaneously, Pakistan is positioning itself as a credible neutral actor. Converting this geographic advantage into lasting diplomatic prestige requires consistency, institutional strength, and a clear national foreign policy vision.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>PST MID II PREP MATERIAL — Crafted by <a href="https://www.linkedin.com/in/muhammad-haroon-96b972268/" target="_blank">M. Haroon (2H)</a></div>
+</footer>
+
+<!-- ── SCROLL TOP BUTTON ── -->
+<div id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</div>
+
+<script>
+  // ── Intersection Observer for section reveal ──
+  const sections = document.querySelectorAll('.question-section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.05 });
+  sections.forEach(s => observer.observe(s));
+
+  // ── Smooth scroll to section ──
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const offset = 130;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  // ── Scroll to top button visibility ──
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // ── Active nav pill highlight on scroll ──
+  const navPills = document.querySelectorAll('.nav-pill');
+  const qSections = [
+    { id: 'q1', cls: 'q1-active' },
+    { id: 'q2', cls: 'q2-active' },
+    { id: 'q3', cls: 'q3-active' },
+  ];
+
+  function updateActivePill() {
+    let current = null;
+    qSections.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= 200) current = id;
+    });
+    navPills.forEach(pill => pill.className = 'nav-pill');
+    if (current) {
+      const idx = qSections.findIndex(q => q.id === current);
+      if (idx !== -1) navPills[idx].classList.add(qSections[idx].cls);
+    }
+  }
+
+  window.addEventListener('scroll', updateActivePill, { passive: true });
+  updateActivePill();
+</script>
+</body>
+</html>
